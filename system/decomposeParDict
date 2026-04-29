@@ -1,0 +1,29 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     |
+    \\  /    A nd           |
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      decomposeParDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+numberOfSubdomains 4;
+
+// 将原来的 scotch 改为 OpenFOAM 原生的 simple 算法
+method          simple;
+
+// 为 simple 算法提供切分参数
+simpleCoeffs
+{
+    n           (2 2 1); // X方向分2块，Y方向分2块，Z方向保持1块不变
+    delta       0.001;   // 默认的网格偏斜容差，保持默认即可
+}
+
+// ************************************************************************* //
